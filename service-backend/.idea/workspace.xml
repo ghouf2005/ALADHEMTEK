@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0b70fd5a-3701-445d-b51e-8cf8dd237a89" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/aledhemtek/dto/TaskDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/aledhemtek/dto/TaskDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/aledhemtek/model/Task.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/aledhemtek/model/Task.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/aledhemtek/services/ReservationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/aledhemtek/services/ReservationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/aledhemtek/dto/TaskDto.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/aledhemtek/dto/TaskDto.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/aledhemtek/interfaces/ReservationInterface.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/aledhemtek/interfaces/ReservationInterface.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/aledhemtek/model/Task.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/aledhemtek/model/Task.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/aledhemtek/services/AdminServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/aledhemtek/services/AdminServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/aledhemtek/services/ReservationService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/aledhemtek/services/ReservationService.class" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="300RqzcU2GLpQIii6633qud7ERa" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Maven.aledhemtek [clean].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.AledhemtekApplication.executor": "Run",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "C:/Users/user/Desktop/the/service-backend",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="AledhemtekApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="aledhemtek" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.aledhemtek.AledhemtekApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26927.53" />
+        <option value="bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-IU-251.26927.53" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0b70fd5a-3701-445d-b51e-8cf8dd237a89" name="Changes" comment="" />
+      <created>1752762699234</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1752762699234</updated>
+      <workItem from="1752762700308" duration="10829000" />
+      <workItem from="1752850219156" duration="5532000" />
+      <workItem from="1752855795028" duration="3714000" />
+      <workItem from="1753006728291" duration="7216000" />
+      <workItem from="1753040679558" duration="4560000" />
+      <workItem from="1753135181913" duration="3159000" />
+      <workItem from="1753139472159" duration="162000" />
+      <workItem from="1753139688134" duration="11000" />
+      <workItem from="1753202157755" duration="7769000" />
+      <workItem from="1753289979460" duration="4570000" />
+      <workItem from="1753300663711" duration="11000" />
+      <workItem from="1753300710111" duration="137000" />
+      <workItem from="1753300896572" duration="31000" />
+      <workItem from="1753300959000" duration="1151000" />
+      <workItem from="1753392387048" duration="14000" />
+      <workItem from="1753396030557" duration="4806000" />
+      <workItem from="1753460018690" duration="34000" />
+      <workItem from="1753463298395" duration="679000" />
+      <workItem from="1753635771605" duration="44000" />
+      <workItem from="1753636262759" duration="17000" />
+      <workItem from="1753638339357" duration="2543000" />
+      <workItem from="1753648856097" duration="1131000" />
+      <workItem from="1753789832017" duration="9847000" />
+      <workItem from="1753804911629" duration="13975000" />
+      <workItem from="1753959003766" duration="5172000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

@@ -1,0 +1,289 @@
+//diagramme des classes général
+
+@startuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+top to bottom direction
+
+'============================
+' Classe de base
+'============================
+class Utilisateur {
+  - id : int
+  - nom : string
+  - prenom : string
+  - email : string
+  - motDePasse : string
+  + seConnecter()
+  + gererProfil()
+}
+
+Utilisateur <|-- Client
+Utilisateur <|-- Employe
+Utilisateur <|-- Administrateur
+
+'============================
+' Client
+'============================
+class Client {
+  + sInscrire()
+  + consulterCategoriesEtServices()
+  + laisserAvis()
+  + consulterHistorique()
+}
+
+' Extensions du client
+Client ..> Demande : crée
+Client ..> Avis : laisse
+
+'============================
+' Employé (prestataire)
+'============================
+class Employe {
+  + consulterPlanning()
+  + bloquerCreneauxIndisponibilite()
+  + mettreAJourDisponibilites()
+  + voirAffectations()
+  + demanderAbsence()
+  + gererEmployes()
+  + ajouterEmploye()
+  + modifierEmploye()
+  + supprimerEmploye()
+  + rechercherEmploye()
+  + filtrerEmployes()
+}
+
+Employe <-- Demande : est assigné à
+
+'============================
+' Administrateur
+'============================
+class Administrateur {
+  + consulterHistoriqueAffectations()
+  + definirDisponibilites()
+  + visualiserDemandes()
+  + assignerEmploye()
+  + suivreStatistiquesEtAvis()
+  + exporterDemandes()
+  + archiverDemande()
+  + signalerAvis()
+  + repondreAvis()
+}
+
+'============================
+' Entités métiers
+'============================
+class Demande {
+  - id : int
+  - dateCreation : Date
+  - statut : string
+  - description : string
+  - datePlanifiee : Date
+  + suivreEtat()
+  + modifier()
+  + annuler()
+  + creerDemande()
+  + suivreDemandes()
+  + joindreDocuments()
+  + selectionnerPrestataire()
+  + planifierDateHeure()
+  + ajouterInstructionsSpecifiques()
+  + consulterTarifsEstimes()
+  + recevoirConfirmation()
+  + prioriser()
+}
+
+class Service {
+  - id : int
+  - nom : string
+  - description : string
+  + ajouterService()
+  + modifierService()
+  + supprimerService()
+  + activerDesactiverService()
+}
+
+class Categorie {
+  - id : int
+  - nom : string
+  + creerCategorie()
+  + modifierCategorie()
+  + supprimerCategorie()
+}
+
+class Avis {
+  - id : int
+  - note : int
+  - commentaire : string
+  - date : Date
+  + noterPrestataire()
+  + redigerCommentaire()
+  + joindrePhotos()
+  + repondreEvaluation()
+  + modifierAvis()
+  + supprimerAvis()
+}
+class Planning {
+  - id : int
+  - semaine : int
+  - annee : int
+  + consulter()
+  + ajouterDisponibilite()
+  + bloquerCreneau()
+  + affecterDemande()
+}
+
+class Disponibilite {
+  - jour : Date
+  - heureDebut : Time
+  - heureFin : Time
+}
+
+'============================
+' Relations avec labels
+'============================
+
+Client "1" --> "0..*" Demande : crée
+Demande "1" --> "0..1" Employe : est assignée à
+Demande "1" --> "1" Service : concerne
+Service "1" --> "1" Categorie : appartient à
+Client "1" --> "0..*" Avis : laisse
+Avis "1" --> "1" Demande : évalue
+Employe "1" --> "1" Planning : possède
+Planning "1" --> "0..*" Disponibilite : contient
+Planning "1" --> "0..*" Demande : affecte
+Employe "1" --> "0..*" Disponibilite : a
+@enduml
+//general class diagram V2 
+@startuml
+skinparam classAttributeIconSize 0
+
+class Role {
+-id : int
+-name: string
++addRole()
++deleteRole()
++updateRole()
+}
+
+class User {
+  -id : int
+  -nom : string
+  -prenom : string
+  -email : string
+  -motDePasse : string
+  +seConnecter()
+  +gererProfil()
+}
+
+class Consultant {
+  -id : int
+  +consulterPlanning()
+  +bloquerCreneauxDisponibilites()
+  +mettreAJourDisponibilites()
+  +voirAffectations()
+  +demanderAbsence()
+  +gererEmploye()
+  +modifierEmploye()
+  +supprimerEmploye()
+  +rechercherEmploye()
+  +filtrerEmployes()
+}
+
+class Client {
+  -id : int
+  +sInscrire()
+  +consulterCategoriesEtServices()
+  +laisserAvis()
+  +consulterHistorique()
+}
+
+class Avis {
+  -id : int
+  -note : int
+  -commentaire : string
+  -date : Date
+  +noterPrestation()
+  +redigerCommentaire()
+  +modifierAvis()
+  +supprimerAvis()
+}
+
+class Reservation {
+  -id : int
+  -dateCreation : Date
+  -statut : string
+  -description : string
+  -dateLancement : Date
+  +suivreEtat()
+  +annuler()
+  +creerDemande()
+  +suivreDemandes()
+  +joindreDocuments()
+  +selectionnerPrestation()
+  +planifierDateHeure()
+  +consulterHistoriqueSpecifiques()
+  +recevoirConfirmation()
+  +prioriser()
+}
+
+class Statut {
+}
+
+class Paiement {
+}
+
+class Tache {
+  -id : int
+  +consulter()
+  +ajouterDisponibilite()
+  +bloquerCreneau()
+  +affecterDemande()
+}
+
+class Facture {
+}
+
+class LigneDeFacture {
+}
+
+class Tarif {
+  -startDate : Date
+  -endDate : Date
+  -prix : float
+  +ajouterService()
+  +modifierService()
+  +activerDesactiverService()
+}
+
+class Categorie {
+  -id : int
+  -nom : string
+  +creerCategorie()
+  +modifierCategorie()
+  +supprimerCategorie()
+}
+
+class Service {
+  -id : int
+  -nom : string
+  -description : string
+}
+
+User "1" -- "0..*" Role
+User "1" -- "0..*" Consultant
+User "1" -- "0..*" Client
+Client "1" -- "0..*" Avis : > laisse
+Client "1" -- "0..*" Reservation : > crée
+Reservation "0..*" -- "1" Avis : < évalue
+Reservation "0..*" -- "1" Consultant : < est assigné à
+Service "1" -- "0..*" Reservation : > appartient à
+Categorie "1" -- "0..*" Service : > appartient à
+Tarif "1" -- "0..*" Service : > appartient à
+Reservation "1" -- "0..*" Tache : > contient
+Tache "1" -- "0..*" Facture : > génère
+Facture "1" -- "0..*" LigneDeFacture : > contient
+Reservation "1" -- "0..*" Paiement : > associé à
+Reservation "1" -- "0..*" Statut : > associé à
+
+@enduml

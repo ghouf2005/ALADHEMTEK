@@ -1,0 +1,252 @@
+<div class="task-edit-dialog">
+  <div mat-dialog-title class="dialog-header">
+    <div class="header-content">
+      <mat-icon>{{data.task?.id ? 'edit' : 'add'}}</mat-icon>
+      <h2>{{data.task?.id ? 'Modifier la tâche' : 'Nouvelle tâche'}}</h2>
+    </div>
+  </div>
+
+  <div mat-dialog-content class="dialog-content">
+    <mat-tab-group>
+      <!-- Onglet Informations -->
+      <mat-tab label="Informations">
+        <div class="tab-content">
+          <form [formGroup]="taskForm" class="task-form">
+            <div class="form-grid">
+              <!-- Nom de la tâche -->
+              <mat-form-field appearance="outline">
+                <mat-label>Nom de la tâche</mat-label>
+                <input matInput formControlName="name" placeholder="Ex: Réparation robinet">
+                <mat-error *ngIf="taskForm.get('name')?.invalid && taskForm.get('name')?.touched">
+                  {{nameError}}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Service -->
+              <mat-form-field appearance="outline">
+                <mat-label>Service</mat-label>
+                <mat-select formControlName="serviceId">
+                  <mat-option *ngFor="let service of services" [value]="service.id">
+                    {{service.name}}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="taskForm.get('serviceId')?.invalid && taskForm.get('serviceId')?.touched">
+                  {{serviceError}}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Durée -->
+              <mat-form-field appearance="outline">
+                <mat-label>Durée (minutes)</mat-label>
+                <input matInput type="number" formControlName="duration" min="1" placeholder="60">
+                <mat-hint>Durée estimée en minutes</mat-hint>
+                <mat-error *ngIf="taskForm.get('duration')?.invalid && taskForm.get('duration')?.touched">
+                  {{durationError}}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Description -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Description</mat-label>
+              <textarea matInput formControlName="description" rows="3" 
+                        placeholder="Description détaillée de la tâche..."></textarea>
+            </mat-form-field>
+
+            <!-- Upload d'image -->
+            <div class="image-section">
+              <h3>Image de la tâche</h3>
+              
+              <div class="image-upload-container">
+                <div class="current-image" *ngIf="imagePreview">
+                  <img [src]="imagePreview" alt="Aperçu" class="image-preview">
+                  <div class="image-overlay">
+                    <button mat-icon-button type="button" (click)="fileInput.click()">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="upload-placeholder" *ngIf="!imagePreview" (click)="fileInput.click()">
+                  <mat-icon>cloud_upload</mat-icon>
+                  <p>Cliquez pour sélectionner une image</p>
+                  <small>JPG, PNG, GIF (max 10MB)</small>
+                </div>
+                
+                <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)" style="display: none;">
+              </div>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- Onglet Tarifs -->
+      <mat-tab label="Tarifs ({{rates.length}})">
+        <div class="tab-content">
+          <div class="section-header">
+            <h3>Gestion des tarifs</h3>
+            <button mat-raised-button color="primary" (click)="addRate()">
+              <mat-icon>add</mat-icon>
+              Ajouter un tarif
+            </button>
+          </div>
+
+          <!-- Info banner explicatif -->
+          <div class="info-banner" *ngIf="rates.length > 0">
+            <mat-icon>info</mat-icon>
+            <div class="info-text">
+              Les tarifs sont triés du plus récent au plus ancien. 
+              Le tarif <strong>"Actuel"</strong> est celui sans date de fin.
+            </div>
+          </div>
+
+          <div class="rates-container" *ngIf="rates.length > 0; else noRates">
+            <table mat-table [dataSource]="rates" class="rates-table">
+              <!-- Colonne Statut -->
+              <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Statut</th>
+                <td mat-cell *matCellDef="let rate">
+                  <span class="status-badge" [ngClass]="rate.endDate ? 'historical' : 'current'">
+                    {{rate.endDate ? 'Historique' : 'Actuel'}}
+                  </span>
+                </td>
+              </ng-container>
+
+              <!-- Colonne Prix -->
+              <ng-container matColumnDef="price">
+                <th mat-header-cell *matHeaderCellDef>Prix</th>
+                <td mat-cell *matCellDef="let rate" [ngClass]="{'current-price': !rate.endDate}">
+                  {{rate.price | currency:'EUR':'symbol':'1.2-2'}}
+                </td>
+              </ng-container>
+
+              <!-- Colonne Date de début -->
+              <ng-container matColumnDef="start">
+                <th mat-header-cell *matHeaderCellDef>Date de début</th>
+                <td mat-cell *matCellDef="let rate">
+                  {{rate.startDate ? (rate.startDate | date:'dd/MM/yyyy') : 'Non définie'}}
+                </td>
+              </ng-container>
+
+              <!-- Colonne Date de fin -->
+              <ng-container matColumnDef="end">
+                <th mat-header-cell *matHeaderCellDef>Date de fin</th>
+                <td mat-cell *matCellDef="let rate">
+                  <span *ngIf="rate.endDate; else noEndDate">
+                    {{rate.endDate | date:'dd/MM/yyyy'}}
+                  </span>
+                  <ng-template #noEndDate>
+                    <span class="no-end-date">—</span>
+                  </ng-template>
+                </td>
+              </ng-container>
+
+              <!-- Colonne Actions -->
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                <td mat-cell *matCellDef="let rate; let i = index">
+                  <button mat-icon-button color="warn" (click)="deleteRate(i)" 
+                          matTooltip="Supprimer" 
+                          [disabled]="!rate.endDate">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                  <div class="action-warning" *ngIf="!rate.endDate">
+                    <small>Impossible de supprimer le tarif actuel</small>
+                  </div>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="rateColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: rateColumns;" 
+                  [ngClass]="{'current-row': !row.endDate}"></tr>
+            </table>
+          </div>
+
+          <ng-template #noRates>
+            <div class="empty-state">
+              <mat-icon>euro</mat-icon>
+              <h4>Aucun tarif défini</h4>
+              <p>Ajoutez des tarifs pour cette tâche</p>
+              <button mat-raised-button color="primary" (click)="addRate()">
+                <mat-icon>add</mat-icon>
+                Ajouter le premier tarif
+              </button>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+      <!-- Onglet Matériaux -->
+      <mat-tab label="Matériaux ({{materials.length}})">
+        <div class="tab-content">
+          <div class="section-header">
+            <h3>Matériaux nécessaires</h3>
+            <button mat-raised-button color="primary" (click)="addMaterial()">
+              <mat-icon>add</mat-icon>
+              Ajouter un matériau
+            </button>
+          </div>
+
+          <div class="materials-container" *ngIf="materials.length > 0; else noMaterials">
+            <table mat-table [dataSource]="materials" class="materials-table">
+              <!-- Colonne Nom -->
+              <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef>Nom</th>
+                <td mat-cell *matCellDef="let material">
+                  {{material.name}}
+                </td>
+              </ng-container>
+
+              <!-- Colonne Quantité -->
+              <ng-container matColumnDef="quantity">
+                <th mat-header-cell *matHeaderCellDef>Quantité</th>
+                <td mat-cell *matCellDef="let material">
+                  {{material.quantity}}
+                </td>
+              </ng-container>
+
+              <!-- Colonne Actions -->
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                <td mat-cell *matCellDef="let material; let i = index">
+                  <button mat-icon-button color="primary" (click)="editMaterial(material, i)" matTooltip="Modifier">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn" (click)="deleteMaterial(i)" matTooltip="Supprimer">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="materialColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: materialColumns;"></tr>
+            </table>
+          </div>
+
+          <ng-template #noMaterials>
+            <div class="empty-state">
+              <mat-icon>build</mat-icon>
+              <h4>Aucun matériau défini</h4>
+              <p>Ajoutez les matériaux nécessaires pour cette tâche</p>
+              <button mat-raised-button color="primary" (click)="addMaterial()">
+                <mat-icon>add</mat-icon>
+                Ajouter le premier matériau
+              </button>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-button (click)="onCancel()" [disabled]="loading">
+      Annuler
+    </button>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="loading || taskForm.invalid">
+      <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+      <mat-icon *ngIf="!loading">{{data.task?.id ? 'save' : 'add'}}</mat-icon>
+      {{loading ? 'Sauvegarde...' : (data.task?.id ? 'Sauvegarder' : 'Créer')}}
+    </button>
+  </div>
+</div>

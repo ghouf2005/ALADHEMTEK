@@ -1,0 +1,66 @@
+<h2 mat-dialog-title>Edit Reservation</h2>
+
+<mat-dialog-content>
+  <form #editForm="ngForm">
+    <!-- Service Selector -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Service Type</mat-label>
+      <mat-select
+        [(ngModel)]="selectedService"
+        name="selectedService"
+        (selectionChange)="onServiceChange($event.value.id)"
+      >
+        <mat-select-trigger>
+          {{ selectedService?.name || 'Select a service' }}
+        </mat-select-trigger>
+        <mat-option *ngFor="let service of services" [value]="service">
+          {{ service.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Show Category -->
+    <div *ngIf="selectedService?.category">
+      <p><strong>Category:</strong> {{ selectedService?.category?.name || 'N/A' }}</p>
+    </div>
+
+    <!-- Reservation Date -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Date</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        [(ngModel)]="data.startday"
+        name="date"
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <!-- Reservation Start Time -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Start Time</mat-label>
+      <input
+        matInput
+        type="time"
+        [(ngModel)]="data.startTime"
+        name="startTime"
+      />
+    </mat-form-field>
+
+    <!-- Notes -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Additional Notes</mat-label>
+      <textarea
+        matInput
+        [(ngModel)]="data.note"
+        name="note"
+      ></textarea>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="save()">Save</button>
+  <button mat-button mat-dialog-close>Cancel</button>
+</mat-dialog-actions>

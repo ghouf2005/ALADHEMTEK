@@ -1,0 +1,71 @@
+<h2>Salary Management</h2>
+<div class="table-container">
+  <table mat-table [dataSource]="salaries" class="mat-elevation-z8 custom-table blue-background-table">
+
+  <!--<table mat-table [dataSource]="salaries" class="mat-elevation-z8" style="width: 100%">-->
+
+  <!-- ID Column -->
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> #ID </th>
+    <td mat-cell *matCellDef="let s"> {{s.id}} </td>
+  </ng-container>
+
+  <!-- Name Column -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef> Name </th>
+    <td mat-cell *matCellDef="let s"> {{s.firstName}} {{s.lastName}} </td>
+  </ng-container>
+
+  <!-- Email Column -->
+  <ng-container matColumnDef="email">
+    <th mat-header-cell *matHeaderCellDef> Email </th>
+    <td mat-cell *matCellDef="let s"> {{s.email}} </td>
+  </ng-container>
+
+  <!-- Status Column -->
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef> Status </th>
+    <td mat-cell *matCellDef="let s"> {{s.status}} </td>
+  </ng-container>
+
+  <!-- Actions Column -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let s">
+        <!-- View Resume -->
+        <button
+          mat-icon-button
+          color="accent"
+          matTooltip="View Resume"
+          [disabled]="!s.resumePath"
+          (click)="viewResume(s.resumePath)">
+          <mat-icon>description</mat-icon>
+        </button>
+
+        <!-- Download Resume -->
+        <button
+          mat-icon-button
+          color="primary"
+          matTooltip="Download Resume"
+          [disabled]="!s.resumePath"
+          (click)="downloadResume(s.resumePath)">
+          <mat-icon>download</mat-icon>
+        </button>
+
+        <button mat-icon-button class="approve-btn" matTooltip="Approve" (click)="approve(s)">
+          <mat-icon>check_circle</mat-icon>
+        </button>
+        <button mat-icon-button class="reject-btn" matTooltip="Reject" (click)="reject(s.id!)">
+          <mat-icon>cancel</mat-icon>
+        </button>
+        <button mat-icon-button class="delete-btn" matTooltip="Delete" (click)="delete(s.id!)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
+

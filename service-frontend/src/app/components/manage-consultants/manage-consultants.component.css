@@ -1,0 +1,50 @@
+.table-container {
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+}
+
+.custom-table {
+  width: 100%;
+  border-spacing: 0;
+}
+
+.mat-header-cell {
+  font-weight: bold;
+  background-color: #3f51b5;
+  color: white;
+}
+
+.mat-cell {
+  padding: 12px 16px;
+}
+
+button[mat-icon-button] {
+  margin: 0 4px;
+}
+.approve-btn mat-icon {
+  color: green;
+}
+
+.reject-btn mat-icon {
+  color: orange;
+}
+
+.delete-btn mat-icon {
+  color: red;
+}
+.blue-background-table {
+  background-color: #e0f0ff; /* light blue background */
+  border-radius: 6px;
+}
+
+.blue-background-table th,
+.blue-background-table td {
+  background-color: #e0f0ff; /* match header and cells */
+}
+
+/* Optional: make header slightly darker */
+.blue-background-table th {
+  background-color: #c0e0ff;
+  font-weight: bold;
+}

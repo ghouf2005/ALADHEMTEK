@@ -1,0 +1,487 @@
+/* Modern Reservation Dialog Styles - Matching Home Theme */
+:host {
+  display: block;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #23395d;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  max-width: 600px;
+  width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.reservation-dialog-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Header Section */
+.dialog-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem 2rem 1.5rem 2rem;
+  position: relative;
+  color: white;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.service-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.service-icon {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.service-icon mat-icon {
+  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
+  color: white;
+}
+
+.service-details {
+  flex: 1;
+}
+
+.service-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: white;
+}
+
+.service-description {
+  font-size: 0.95rem;
+  margin: 0;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.close-btn mat-icon {
+  color: white;
+  font-size: 1.2rem;
+}
+
+/* Content Section */
+.dialog-content {
+  padding: 2rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.form-section {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a237e;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e3f2fd;
+}
+
+.section-title mat-icon {
+  color: #3f51b5;
+  font-size: 1.2rem;
+}
+
+/* Date & Time Grid */
+.datetime-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.date-field, .time-field {
+  width: 100%;
+}
+
+/* Tasks Grid */
+.tasks-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.task-card {
+  background: #f8faff;
+  border: 2px solid #e3f2fd;
+  border-radius: 12px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.task-card:hover {
+  border-color: #bbdefb;
+  background: #f3f8ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.1);
+}
+
+.task-card.selected {
+  border-color: #3f51b5;
+  background: linear-gradient(135deg, #e3f2fd 0%, #f3f8ff 100%);
+  box-shadow: 0 4px 16px rgba(63, 81, 181, 0.15);
+}
+
+.task-card.selected::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3f51b5, #2196f3);
+}
+
+.task-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.task-name {
+  font-weight: 600;
+  color: #1a237e;
+  font-size: 1rem;
+}
+
+.task-details {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  color: #5c6bc0;
+}
+
+.task-duration, .task-price {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.task-duration mat-icon, .task-price mat-icon {
+  font-size: 1rem;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Summary Section */
+.summary-section {
+  background: linear-gradient(135deg, #f8faff 0%, #e3f2fd 100%);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid #e3f2fd;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.summary-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e3f2fd;
+}
+
+.summary-icon {
+  background: linear-gradient(135deg, #3f51b5, #2196f3);
+  border-radius: 8px;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-icon mat-icon {
+  color: white;
+  font-size: 1.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.summary-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-label {
+  font-size: 0.8rem;
+  color: #5c6bc0;
+  font-weight: 500;
+}
+
+.summary-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a237e;
+}
+
+/* Form Fields */
+.address-field, .notes-field {
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-form-field ::ng-deep .mat-mdc-form-field-flex {
+  background: #f8faff;
+  border-radius: 8px;
+  border: 1px solid #e3f2fd;
+}
+
+mat-form-field ::ng-deep .mat-mdc-form-field-focus-overlay {
+  background: transparent;
+}
+
+mat-form-field ::ng-deep .mat-mdc-text-field-wrapper {
+  background: transparent;
+}
+
+mat-form-field ::ng-deep .mat-mdc-form-field-underline {
+  display: none;
+}
+
+/* Actions Section */
+.dialog-actions {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background: #f8faff;
+  border-top: 1px solid #e3f2fd;
+  justify-content: flex-end;
+}
+
+.cancel-btn, .confirm-btn {
+  border-radius: 50px;
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn {
+  background: transparent;
+  border: 2px solid #e3f2fd;
+  color: #5c6bc0;
+}
+
+.cancel-btn:hover {
+  border-color: #bbdefb;
+  background: #f3f8ff;
+  color: #3f51b5;
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, #3f51b5 0%, #2196f3 100%);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 16px rgba(63, 81, 181, 0.3);
+}
+
+.confirm-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2196f3 0%, #3f51b5 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(63, 81, 181, 0.4);
+}
+
+.confirm-btn:disabled {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  :host {
+    width: 95vw;
+    max-height: 95vh;
+  }
+
+  .dialog-header {
+    padding: 1.5rem 1rem 1rem 1rem;
+  }
+
+  .dialog-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .datetime-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog-actions {
+    padding: 1rem;
+    flex-direction: column;
+  }
+
+  .cancel-btn, .confirm-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .service-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .close-btn {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog-header {
+    padding: 1rem;
+  }
+
+  .dialog-content {
+    padding: 1rem;
+  }
+
+  .service-title {
+    font-size: 1.3rem;
+  }
+
+  .section-title {
+    font-size: 1rem;
+  }
+
+  .task-card {
+    padding: 0.8rem;
+  }
+
+  .summary-card {
+    padding: 0.8rem;
+  }
+}
+
+/* Scrollbar Styling */
+.dialog-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dialog-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.dialog-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.dialog-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Animation for task selection */
+.task-card {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading state for buttons */
+.confirm-btn:disabled {
+  position: relative;
+}
+
+.confirm-btn:disabled::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid transparent;
+  border-top: 2px solid #666;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

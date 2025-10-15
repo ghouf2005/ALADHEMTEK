@@ -1,0 +1,10 @@
+<div class="sidebar" [class.closed]="isClosed">
+  <button class="toggle-btn" (click)="isClosed = !isClosed">☰</button>
+  <ul>
+    <li><a routerLink="/client/client-dashboard" data-icon="👤" routerLinkActive="active">Dashboard</a></li>
+    <li><a routerLink="/client-profile" data-icon="👤" routerLinkActive="active">Mon Profil</a></li>
+    <li><a routerLink="/view-services" data-icon="👥" routerLinkActive="active">Services</a></li>
+    <li><a routerLink="/client/apply-for-service" data-icon="🛠️" routerLinkActive="active">Apply for a service</a></li>
+    <li><a routerLink="/client/my-reservations" data-icon="🔧" routerLinkActive="active">employees available</a></li>
+  </ul>
+</div>

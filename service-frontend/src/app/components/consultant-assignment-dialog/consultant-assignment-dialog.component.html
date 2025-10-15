@@ -1,0 +1,29 @@
+<h2 mat-dialog-title>Assign Consultant</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Select Reservation</mat-label>
+    <mat-select [(ngModel)]="selectedReservationId" (selectionChange)="onReservationChange()">
+      <mat-option *ngFor="let r of data.reservations" [value]="r.id">
+        {{ r.clientName }} - {{ r.serviceName }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="w-full" *ngIf="consultants.length > 0">
+    <mat-label>Select Consultant</mat-label>
+    <mat-select [(ngModel)]="selectedConsultantId">
+      <mat-option *ngFor="let c of consultants" [value]="c.id">
+        {{ c.firstName }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <p *ngIf="consultants.length === 0 && selectedReservationId">Loading consultants...</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="dialogRef.close()">Cancel</button>
+  <button mat-flat-button color="primary" [disabled]="!selectedReservationId || !selectedConsultantId" (click)="assign()">Assign</button>
+</mat-dialog-actions>
+

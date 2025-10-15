@@ -1,0 +1,46 @@
+<div class="container mx-auto p-4">
+  <h1 class="text-2xl font-bold mb-4">Admin Reservation Management</h1>
+
+  <div class="flex justify-between items-center mb-4">
+    <button mat-icon-button (click)="viewDate = addMonths(viewDate, -1)" matTooltip="Previous month">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <span class="text-lg font-semibold">{{ viewDate | date: 'MMMM yyyy' }}</span>
+    <button mat-icon-button (click)="viewDate = addMonths(viewDate, 1)" matTooltip="Next month">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+
+  <mwl-calendar-month-view
+    [viewDate]="viewDate"
+    [events]="events"
+    (dayClicked)="openConsultantPopup($event.day.date)"
+    (eventClicked)="handleEventClick($event)"
+    [cellTemplate]="customCellTemplate"
+    (beforeViewRender)="beforeViewRender($event)">
+  </mwl-calendar-month-view>
+
+  <ng-template #customCellTemplate let-day="day">
+    <div class="cal-cell-top" [matTooltip]="day.date | date: 'EEEE'">
+      <span class="cal-day-number">{{ day.date | date: 'd' }}</span>
+    </div>
+    <div class="cal-events">
+      <div
+        *ngFor="let event of day.events"
+        class="cal-event"
+        [ngClass]="{
+        'bg-blue-500': !event.meta.assigned,
+        'bg-green-500': event.meta.assigned
+      }"
+        [matTooltip]="
+        (event.meta.client?.firstName || 'Unknown') +
+        (event.meta.assigned
+          ? ' - Assigned to ' + (event.meta.salarie?.firstName || 'Consultant')
+          : ' - Unassigned')
+      ">
+      </div>
+    </div>
+  </ng-template>
+
+</div>
+

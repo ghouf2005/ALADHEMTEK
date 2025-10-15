@@ -1,0 +1,40 @@
+<app-client-sidebar></app-client-sidebar>
+
+<div class="dashboard-container">
+  <h2>Mes Réservations</h2>
+
+  <mat-table [dataSource]="reservations" class="mat-elevation-z8" *ngIf="reservations?.length">
+    <ng-container matColumnDef="id">
+      <mat-header-cell *matHeaderCellDef>ID</mat-header-cell>
+      <mat-cell *matCellDef="let res">{{ res.id }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="date">
+      <mat-header-cell *matHeaderCellDef>Date</mat-header-cell>
+      <mat-cell *matCellDef="let res">{{ res.reservationDate | date:'short' }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="totalPrice">
+      <mat-header-cell *matHeaderCellDef>Prix Total</mat-header-cell>
+      <mat-cell *matCellDef="let res">{{ res.totalPrice | currency:'EUR':'symbol':'1.2-2' }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <mat-header-cell *matHeaderCellDef>Statut</mat-header-cell>
+      <mat-cell *matCellDef="let res">{{ res.status }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+      <mat-cell *matCellDef="let res">
+        <button mat-button color="warn" (click)="cancel(res.id)" [disabled]="res.status !== 'PENDING'">Annuler</button>
+        <button mat-button color="primary" (click)="edit(res)" [disabled]="res.status !== 'PENDING'">Modifier</button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="columnsToDisplay"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: columnsToDisplay"></mat-row>
+  </mat-table>
+
+  <p *ngIf="reservations?.length === 0">Aucune réservation trouvée.</p>
+</div>

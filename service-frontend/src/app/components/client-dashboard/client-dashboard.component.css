@@ -1,0 +1,201 @@
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  background-color: #4097e5; /* Light blue background */
+  color: white;
+  position: fixed;
+  top: 80px;
+  left: 0;
+  padding: 1rem;
+  transition: width 0.3s ease-in-out;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #34495e;
+  z-index: 1000;
+}
+
+.sidebar.closed {
+  width: 70px;
+}
+
+.toggle-btn {
+  background: none;
+  color: white;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  align-self: center; /* Center the toggle button */
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.sidebar ul li {
+  margin: 10px 0;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s ease;
+  font-weight: bold;           /* Bold text */
+  font-size: 16px;             /* Slightly bigger */
+}
+
+.sidebar ul li a:hover {
+  background-color: #34495e;
+}
+
+.sidebar.closed ul li a {
+  justify-content: center;
+  padding: 10px 0;
+  font-size: 0;
+}
+
+.sidebar.closed ul li a::before {
+  content: attr(data-icon);
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    width: 100%;
+    height: auto;
+    top: 60px;
+    flex-direction: row;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .sidebar.closed {
+    width: 100%;
+  }
+
+  .sidebar ul {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .sidebar ul li {
+    margin: 0;
+  }
+
+  .sidebar ul li a {
+    padding: 10px 15px;
+  }
+
+  .toggle-btn {
+    display: none;
+  }
+}
+
+/* Modern Client Dashboard Styles */
+
+.dashboard-container {
+  max-width: 900px;
+  margin: 2.5rem auto 0 auto;
+  padding: 2rem 1.5rem;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(44,62,80,0.10);
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a237e;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.mat-table {
+  background: #f7fafd;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(33,150,243,0.07);
+  overflow: hidden;
+}
+
+.mat-header-row, .mat-row {
+  min-height: 56px;
+}
+
+.mat-header-cell {
+  font-weight: 700;
+  color: #3b82f6;
+  font-size: 1.08rem;
+  background: #e3eafc;
+  border-bottom: 1px solid #e0e7ef;
+}
+
+.mat-cell {
+  font-size: 1.05rem;
+  color: #23395d;
+  background: #f7fafd;
+  border-bottom: 1px solid #e0e7ef;
+}
+
+.mat-row:last-child .mat-cell {
+  border-bottom: none;
+}
+
+button[mat-button], button[mat-raised-button] {
+  border-radius: 50px;
+  font-weight: 600;
+  padding: 0.5rem 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.98rem;
+  margin-right: 0.5rem;
+}
+
+button[mat-button][color="warn"] {
+  background: linear-gradient(90deg, #f44336 0%, #ff9800 100%);
+  color: #fff;
+}
+button[mat-button][color="warn"]:hover {
+  background: linear-gradient(90deg, #ff9800 0%, #f44336 100%);
+}
+
+button[mat-button][color="primary"] {
+  background: linear-gradient(90deg, #3f51b5 0%, #2196f3 100%);
+  color: #fff;
+}
+button[mat-button][color="primary"]:hover {
+  background: linear-gradient(90deg, #2196f3 0%, #3f51b5 100%);
+}
+
+p {
+  color: #5c6bc0;
+  font-size: 1.08rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .dashboard-container {
+    padding: 1rem 0.2rem;
+    max-width: 99vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-container {
+    padding: 0.5rem 0.1rem;
+    border-radius: 10px;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+}

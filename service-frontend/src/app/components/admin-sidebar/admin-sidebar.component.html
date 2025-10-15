@@ -1,0 +1,37 @@
+<div class="sidebar" [class.closed]="isClosed">
+  <button class="toggle-btn" (click)="isClosed = !isClosed">☰</button>
+  <ul>
+    <li class="nav-item">
+      <a routerLink="/admin/dashboard" class="nav-link" routerLinkActive="active">
+        <i class="nav-icon fas fa-tachometer-alt"></i>
+        <p>Dashboard</p>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a routerLink="/admin/employees" class="nav-link" routerLinkActive="active">
+        <i class="nav-icon fas fa-users"></i>
+        <p>Gérer les Employés</p>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a routerLink="/admin/task-management" class="nav-link" routerLinkActive="active">
+        <i class="nav-icon fas fa-tasks"></i>
+        <p>Gestion des Tâches</p>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a routerLink="/admin/services-tasks" class="nav-link" routerLinkActive="active">
+        <i class="nav-icon fas fa-list-alt"></i>
+        <p>Services & Tâches</p>
+      </a>
+    </li>
+    
+    <li class="nav-item">
+      <a routerLink="/admin/assign-service" class="nav-link" routerLinkActive="active">
+        <i class="nav-icon fas fa-wrench"></i>
+        <p>Assigner des Services</p>
+      </a>
+    </li>
+  </ul>
+</div>

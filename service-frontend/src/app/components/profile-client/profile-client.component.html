@@ -1,0 +1,238 @@
+<app-client-sidebar></app-client-sidebar>
+
+<div class="profile-container">
+  <!-- Loading Spinner -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Chargement du profil...</p>
+  </div>
+
+  <!-- Profile Header -->
+  <div class="profile-header" *ngIf="!isLoading">
+    <div class="profile-avatar-section">
+      <div class="profile-avatar">
+        <img *ngIf="profileImageUrl" [src]="profileImageUrl" alt="Photo de profil" class="avatar-image">
+        <div *ngIf="!profileImageUrl" class="avatar-placeholder">
+          <mat-icon>person</mat-icon>
+        </div>
+        <div class="avatar-overlay" *ngIf="isEditing">
+          <label for="profile-pic-input" class="upload-btn">
+            <mat-icon>camera_alt</mat-icon>
+            <span>Changer</span>
+          </label>
+          <input id="profile-pic-input" type="file" accept="image/*" (change)="onFileSelected($event)" style="display: none;">
+        </div>
+      </div>
+      <button *ngIf="isEditing && selectedFile" 
+        mat-raised-button 
+        color="primary" 
+        class="update-pic-btn"
+        (click)="updateProfilePicture()"
+        [disabled]="isUpdating">
+        <mat-icon>save</mat-icon>
+        Mettre à jour la photo
+      </button>
+    </div>
+
+    <div class="profile-info">
+      <h1 class="profile-name">{{ getFullName() || 'Profil Client' }}</h1>
+      <p class="profile-email">{{ clientProfile?.email }}</p>
+      <div class="profile-actions">
+        <button mat-raised-button 
+                [color]="isEditing ? 'warn' : 'primary'"
+                (click)="toggleEdit()"
+                [disabled]="isUpdating">
+          <mat-icon>{{ isEditing ? 'close' : 'edit' }}</mat-icon>
+          {{ isEditing ? 'Annuler' : 'Modifier le profil' }}
+        </button>
+        <button mat-stroked-button 
+                color="accent"
+                (click)="loadClientProfile()"
+                [disabled]="isLoading">
+          <mat-icon>refresh</mat-icon>
+          Actualiser
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Content -->
+  <div class="profile-content" *ngIf="!isLoading">
+    <!-- Profile Information Form -->
+    <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+      <div class="form-grid">
+        <!-- Personal Information Section -->
+        <mat-card class="info-card">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>person</mat-icon>
+              Informations personnelles
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="form-row">
+              <mat-form-field class="form-field">
+                <mat-label>Prénom</mat-label>
+                <input matInput formControlName="firstName" [readonly]="!isEditing">
+                <mat-icon matSuffix>person_outline</mat-icon>
+                <mat-error *ngIf="profileForm.get('firstName')?.hasError('required')">
+                  Le prénom est requis
+                </mat-error>
+                <mat-error *ngIf="profileForm.get('firstName')?.hasError('minlength')">
+                  Le prénom doit contenir au moins 2 caractères
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field class="form-field">
+                <mat-label>Nom</mat-label>
+                <input matInput formControlName="lastName" [readonly]="!isEditing">
+                <mat-icon matSuffix>person</mat-icon>
+                <mat-error *ngIf="profileForm.get('lastName')?.hasError('required')">
+                  Le nom est requis
+                </mat-error>
+                <mat-error *ngIf="profileForm.get('lastName')?.hasError('minlength')">
+                  Le nom doit contenir au moins 2 caractères
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field class="form-field">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" [readonly]="true" type="email">
+                <mat-icon matSuffix>email</mat-icon>
+                <mat-hint>L'email ne peut pas être modifié pour des raisons de sécurité</mat-hint>
+              </mat-form-field>
+
+              <mat-form-field class="form-field">
+                <mat-label>Téléphone</mat-label>
+                <input matInput formControlName="phone" [readonly]="!isEditing" type="tel">
+                <mat-icon matSuffix>phone</mat-icon>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field class="form-field">
+                <mat-label>Date de naissance</mat-label>
+                <input matInput [matDatepicker]="dobPicker" formControlName="dob" [readonly]="!isEditing">
+                <mat-datepicker-toggle matSuffix [for]="dobPicker" *ngIf="isEditing"></mat-datepicker-toggle>
+                <mat-datepicker #dobPicker></mat-datepicker>
+                <mat-icon matSuffix>cake</mat-icon>
+              </mat-form-field>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Address Information Section -->
+        <mat-card class="info-card">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>location_on</mat-icon>
+              Adresse
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="form-row">
+              <mat-form-field class="form-field">
+                <mat-label>Pays</mat-label>
+                <input matInput formControlName="country" [readonly]="!isEditing">
+                <mat-icon matSuffix>public</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field class="form-field">
+                <mat-label>Ville</mat-label>
+                <input matInput formControlName="city" [readonly]="!isEditing">
+                <mat-icon matSuffix>location_city</mat-icon>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field class="form-field">
+                <mat-label>Code postal</mat-label>
+                <input matInput formControlName="zip" [readonly]="!isEditing">
+                <mat-icon matSuffix>markunread_mailbox</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field class="form-field">
+                <mat-label>Adresse complète</mat-label>
+                <input matInput formControlName="address" [readonly]="!isEditing">
+                <mat-icon matSuffix>home</mat-icon>
+              </mat-form-field>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+      </div>
+
+      <!-- Save Button -->
+      <div class="form-actions" *ngIf="isEditing">
+        <button mat-raised-button 
+                color="primary" 
+                type="submit"
+                [disabled]="profileForm.invalid || isUpdating">
+          <mat-icon>save</mat-icon>
+          {{ isUpdating ? 'Mise à jour...' : 'Enregistrer les modifications' }}
+        </button>
+      </div>
+    </form>
+
+    <!-- Password Change Form -->
+    <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+      <div class="form-grid">
+        <mat-card class="info-card password-card">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>lock</mat-icon>
+              Changer le mot de passe
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="form-row">
+              <mat-form-field class="form-field">
+                <mat-label>Mot de passe actuel</mat-label>
+                <input matInput type="password" formControlName="oldPassword">
+                <mat-icon matSuffix>vpn_key</mat-icon>
+                <mat-error *ngIf="passwordForm.get('oldPassword')?.hasError('required')">
+                  Le mot de passe actuel est requis
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field class="form-field">
+                <mat-label>Nouveau mot de passe</mat-label>
+                <input matInput type="password" formControlName="newPassword">
+                <mat-icon matSuffix>lock</mat-icon>
+                <mat-error *ngIf="passwordForm.get('newPassword')?.hasError('required')">
+                  Le nouveau mot de passe est requis
+                </mat-error>
+                <mat-error *ngIf="passwordForm.get('newPassword')?.hasError('minlength')">
+                  Le mot de passe doit contenir au moins 6 caractères
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field class="form-field">
+                <mat-label>Confirmer le nouveau mot de passe</mat-label>
+                <input matInput type="password" formControlName="confirmPassword">
+                <mat-icon matSuffix>lock_reset</mat-icon>
+                <mat-error *ngIf="passwordForm.get('confirmPassword')?.hasError('required')">
+                  La confirmation du mot de passe est requise
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="password-actions">
+              <button mat-raised-button 
+                      color="accent" 
+                      type="submit"
+                      [disabled]="passwordForm.invalid || isChangingPassword">
+                <mat-icon>update</mat-icon>
+                {{ isChangingPassword ? 'Modification...' : 'Changer le mot de passe' }}
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </form>
+  </div>
+</div> 

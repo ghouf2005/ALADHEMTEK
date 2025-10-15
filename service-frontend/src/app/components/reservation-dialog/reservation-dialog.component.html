@@ -1,0 +1,153 @@
+<div class="reservation-dialog-container">
+  <!-- Header Section -->
+  <div class="dialog-header">
+    <div class="header-content">
+      <div class="service-info" *ngIf="data.service">
+        <div class="service-icon">
+          <mat-icon>{{ getServiceIcon(data.service) }}</mat-icon>
+        </div>
+        <div class="service-details">
+          <h2 class="service-title">{{ data.service.name }}</h2>
+          <p class="service-description">{{ data.service.description }}</p>
+        </div>
+      </div>
+      <button class="close-btn" (click)="dialogRef.close()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Content Section -->
+  <div class="dialog-content" [formGroup]="form">
+    <!-- Date & Time Section -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <mat-icon>event</mat-icon>
+        Date et heure
+      </h3>
+      <div class="datetime-grid">
+        <mat-form-field class="date-field">
+          <mat-label>Date de réservation</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="date" [min]="minDate">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="form.get('date')?.hasError('required')">La date est requise</mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="time-field">
+          <mat-label>Heure de début</mat-label>
+          <input matInput type="time" formControlName="time">
+          <mat-error *ngIf="form.get('time')?.hasError('required')">L'heure est requise</mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Tasks Section -->
+    <div class="form-section" *ngIf="data.service?.tasks?.length">
+      <h3 class="section-title">
+        <mat-icon>checklist</mat-icon>
+        Tâches à inclure
+      </h3>
+      <div class="tasks-grid">
+        <div class="task-card" *ngFor="let task of data.service.tasks" 
+             [class.selected]="selectedTaskIds.includes(task.id)"
+             (click)="onTaskToggle(task, !selectedTaskIds.includes(task.id))">
+          <div class="task-header">
+            <mat-checkbox [checked]="selectedTaskIds.includes(task.id)" 
+                         (click)="$event.stopPropagation()"
+                         (change)="onTaskToggle(task, $event.checked)">
+            </mat-checkbox>
+            <span class="task-name">{{ task.name }}</span>
+          </div>
+          <div class="task-details">
+            <span class="task-duration">
+              <mat-icon>schedule</mat-icon>
+              {{ task.duration }} min
+            </span>
+            <span class="task-price">
+              <mat-icon>euro</mat-icon>
+              {{ task.price ? (task.price + ' €') : 'N/A' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="form-section summary-section" *ngIf="selectedTaskIds.length > 0">
+      <h3 class="section-title">
+        <mat-icon>receipt</mat-icon>
+        Résumé
+      </h3>
+      <div class="summary-cards">
+        <div class="summary-card">
+          <div class="summary-icon">
+            <mat-icon>euro</mat-icon>
+          </div>
+          <div class="summary-content">
+            <span class="summary-label">Total</span>
+            <span class="summary-value">{{ totalPrice }} €</span>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon">
+            <mat-icon>schedule</mat-icon>
+          </div>
+          <div class="summary-content">
+            <span class="summary-label">Durée totale</span>
+            <span class="summary-value">{{ totalDuration }} min</span>
+          </div>
+        </div>
+        <div class="summary-card" *ngIf="estimatedEndTime">
+          <div class="summary-icon">
+            <mat-icon>access_time</mat-icon>
+          </div>
+          <div class="summary-content">
+            <span class="summary-label">Fin estimée</span>
+            <span class="summary-value">{{ estimatedEndTime }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Address Section -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <mat-icon>location_on</mat-icon>
+        Adresse d'intervention
+      </h3>
+      <mat-form-field class="address-field">
+        <mat-label>Adresse complète</mat-label>
+        <input matInput placeholder="Ex: 123 Rue de la Paix, 75001 Paris" formControlName="address">
+        <mat-error *ngIf="form.get('address')?.hasError('required')">L'adresse est requise</mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Notes Section -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <mat-icon>note</mat-icon>
+        Notes (optionnel)
+      </h3>
+      <mat-form-field class="notes-field">
+        <mat-label>Informations supplémentaires</mat-label>
+        <textarea matInput placeholder="Précisions sur l'intervention, accès, etc." 
+                  formControlName="note" rows="3"></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- Actions Section -->
+  <div class="dialog-actions">
+    <button mat-stroked-button class="cancel-btn" (click)="dialogRef.close()">
+      <mat-icon>close</mat-icon>
+      Annuler
+    </button>
+    <button mat-raised-button class="confirm-btn" 
+            (click)="onSubmit()" 
+            [disabled]="form.invalid || selectedTaskIds.length === 0">
+      <mat-icon>check</mat-icon>
+      {{ data.reservation ? 'Enregistrer' : 'Confirmer la réservation' }}
+    </button>
+  </div>
+</div>

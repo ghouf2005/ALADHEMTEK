@@ -1,0 +1,11 @@
+<h2 mat-dialog-title>Reservation Details</h2>
+<mat-dialog-content>
+  <p><strong>Service:</strong> {{ data.serviceType }}</p>
+  <p><strong>Date:</strong> {{ data.date | date: 'medium' }}</p>
+  <p><strong>Notes:</strong> {{ data.additionalNotes || 'None' }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>
+
+
